@@ -1,0 +1,156 @@
+<template>
+  <v-main>
+    <div
+      class="min-h-screen flex items-center justify-center bg-accent-gradient p-4"
+    >
+      <v-card
+        class="glass-card w-full max-auto transition-all"
+        max-width="450"
+        elevation="0"
+      >
+        <v-card-text class="pa-10">
+          <div class="text-center mb-8">
+            <h1
+              class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2"
+            >
+              Project<span class="text-indigo-500">Hub</span>
+            </h1>
+            <p class="text-slate-500 dark:text-slate-400">
+              Manage your projects with precision.
+            </p>
+          </div>
+
+          <v-form @submit.prevent="handleLogin" v-model="valid" ref="form">
+            <v-text-field
+              v-model="email"
+              label="Email"
+              placeholder="name@company.com"
+              outlined
+              dense
+              required
+              hide-details="auto"
+              class="mb-4"
+              color="primary"
+            ></v-text-field>
+
+            <v-text-field
+              v-model="password"
+              label="Password"
+              placeholder="••••••••"
+              outlined
+              dense
+              required
+              type="password"
+              hide-details="auto"
+              class="mb-6"
+              color="primary"
+            ></v-text-field>
+
+            <div class="text-right mb-4">
+              <router-link
+                to="/forgot-password"
+                class="text-xs font-bold text-indigo-500 no-underline hover:underline"
+              >
+                Forgot Password?
+              </router-link>
+            </div>
+
+            <v-alert
+              v-if="error"
+              type="error"
+              dense
+              text
+              class="mb-4 rounded-lg"
+            >
+              {{ error }}
+            </v-alert>
+
+            <v-btn
+              block
+              large
+              color="primary"
+              class="bg-accent-gradient white--text"
+              :loading="loading"
+              type="submit"
+              elevation="0"
+            >
+              Sign In
+            </v-btn>
+          </v-form>
+
+          <div
+            class="mt-8 text-center text-sm text-slate-500 dark:text-slate-400"
+          >
+            Don't have an account?
+            <router-link
+              to="/register"
+              class="font-bold text-indigo-500 no-underline"
+              >Create one</router-link
+            >
+          </div>
+        </v-card-text>
+
+        <!-- Theme Toggle -->
+        <button
+          @click="toggleTheme"
+          class="absolute top-4 right-4 p-2 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:opacity-80 transition-all font-medium text-xs"
+        >
+          {{ isDark ? "🌙 Dark" : "☀️ Light" }}
+        </button>
+      </v-card>
+    </div>
+  </v-main>
+</template>
+
+<script>
+import api from "../utils/api";
+
+export default {
+  name: "LoginView",
+  data() {
+    return {
+      email: "",
+      password: "",
+      loading: false,
+      error: null,
+      isDark: false,
+      valid: false,
+    };
+  },
+  mounted() {
+    this.isDark = this.$vuetify.theme.dark;
+  },
+  methods: {
+    async handleLogin() {
+      if (!this.valid) return;
+      this.loading = true;
+      this.error = null;
+      try {
+        const response = await api.post("/auth/login", {
+          email: this.email,
+          password: this.password,
+        });
+        const { token } = response.data.data;
+        localStorage.setItem("token", token);
+        this.$router.push("/dashboard");
+      } catch (err) {
+        this.error = err.response?.data?.message || "Failed to login.";
+      } finally {
+        this.loading = false;
+      }
+    },
+    toggleTheme() {
+      this.isDark = !this.isDark;
+      this.$vuetify.theme.dark = this.isDark;
+      document.documentElement.classList.toggle("dark", this.isDark);
+      localStorage.setItem("theme", this.isDark ? "dark" : "light");
+    },
+  },
+};
+</script>
+
+<style scoped>
+.glass-card {
+  border-radius: 24px !important;
+}
+</style>

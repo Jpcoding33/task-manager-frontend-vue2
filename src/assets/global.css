@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
+
+@theme {
+  --font-outfit: "Outfit", sans-serif;
+
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+
+  --color-purple-500: #a855f7;
+  --color-purple-600: #9333ea;
+
+  --color-slate-50: #ffffff;
+  --color-slate-100: #f5f5f5;
+  --color-slate-800: #1a1a1a;
+  --color-slate-900: #000000;
+
+  --background-image-accent-gradient: linear-gradient(
+    135deg,
+    #6366f1 0%,
+    #a855f7 100%
+  );
+}
+
+:root {
+  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+}
+
+body {
+  font-family: var(--font-outfit);
+  @apply bg-slate-50 text-slate-900 transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-slate-900 text-slate-100;
+}
+
+.glass-card {
+  @apply bg-white/40 backdrop-blur-md border border-white/20 rounded-2xl shadow-lg;
+}
+
+.dark .glass-card {
+  @apply bg-slate-800/40 border-white/5 shadow-2xl;
+}
+
+.bg-accent-gradient {
+  background: var(--accent-gradient);
+}
+
+/* Custom Vuetify Overrides */
+.v-application {
+  font-family: "Outfit", sans-serif !important;
+}
+
+.v-btn {
+  text-transform: none !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0; /* slate-200 */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1; /* slate-300 */
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155; /* slate-700 */
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569; /* slate-600 */
+}
+
+/* Firefox scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
+}
+
+.dark * {
+  scrollbar-color: #334155 transparent;
+}
